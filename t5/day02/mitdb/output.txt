@@ -1,0 +1,15 @@
+Dataset: PhysioNet MIT-BIH Arrhythmia Database, record 208
+Source: https://physionet.org/content/mitdb/1.0.0/
+Sampling rate (Hz): 360 Signal length (samples): 650000
+Leads: ['MLII', 'V1']
+Beats total: 3040 Normal: 1675 Abnormal (V/F): 1365
+Abnormal prevalence: 44.9 pct
+RR median (s): 0.572
+Amplitude normal mean/std: 1.785 0.383
+Amplitude abnormal mean/std: 2.091 0.335
+Baseline (all beats normal): accuracy = 0.551
+Alert rule: RR_prev < 0.8 * median RR  OR  QRS amplitude >= 1.852
+Thresholds: RR 0.8 x 0.572 = 0.458 s ; amplitude 1.852
+Detection result: TP 1137 FP 829 FN 228 TN 846
+Precision 0.578 Recall 0.833 F1 0.683
+Result: PASS
