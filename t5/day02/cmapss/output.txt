@@ -1,0 +1,16 @@
+Downloading https://data.nasa.gov/docs/legacy/CMAPSSData.zip
+Dataset: NASA C-MAPSS, subset FD001 (1 operating condition, HPC degradation)
+Source: https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data
+Train rows: 20631 engines: 100
+Train cycles per engine: min 128 max 362 mean 206.3
+Test rows: 13096 engines: 100
+Test last observed cycle: min 31 max 303 mean 131.0
+True RUL (test): min 7 max 145 mean 75.5 median 86.0
+Low-RUL engines (RUL<=30): 25 of 100
+Baseline (predict mean RUL for all): RMSE = 41.56
+Sensor 11 last-cycle: min 47.08 max 48.13 mean 47.5951
+Correlation sensor11 vs RUL: -0.799
+Alert threshold (sensor 11 >=): 47.6951
+Detection result: TP 22 FP 10 FN 3 TN 65
+Precision 0.688 Recall 0.88 F1 0.772
+Result: PASS
