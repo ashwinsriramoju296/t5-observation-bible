@@ -1,0 +1,172 @@
+{
+  "title": "Track 5 Day 2 - Observation (static, panic-safe)",
+  "tags": [
+    "track5",
+    "day02",
+    "static"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "C-MAPSS FD001: sensor 11 last-cycle vs RUL (20 engines)",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "testdata",
+        "uid": "testdata"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "csv_content",
+          "stringInput": "engine,sensor11,rul\n1,47.2300,112\n2,47.6700,98\n3,47.8800,69\n4,47.6500,82\n5,47.4600,91\n6,47.5100,93\n7,47.3200,91\n8,47.5900,95\n9,47.5800,111\n10,47.5900,96\n11,47.6700,97\n12,47.3700,124\n13,47.5200,95\n14,47.5700,107\n15,47.2500,83\n16,47.3700,84\n17,47.5500,50\n18,47.7000,28\n19,47.3500,87\n20,48.1300,16"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "MIT-BIH 208: RR intervals (first 30 beats)",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "datasource": {
+        "type": "testdata",
+        "uid": "testdata"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "csv_content",
+          "stringInput": "beat,rr_seconds\n1,0.1028\n2,0.4528\n3,0.7611\n4,0.5944\n5,0.4333\n6,0.9111\n7,0.5472\n8,0.5583\n9,0.7806\n10,0.5500\n11,0.5111\n12,0.8778\n13,0.5250\n14,0.5083\n15,0.7528\n16,0.5833\n17,0.5417\n18,0.7778\n19,0.5861\n20,0.4583\n21,0.8417\n22,0.5583\n23,0.4944\n24,0.7000\n25,0.6056\n26,0.4278\n27,0.9194\n28,0.5722\n29,0.5528\n30,0.4944"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "C-MAPSS: engines / low-RUL flagged",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 8
+      },
+      "datasource": {
+        "type": "testdata",
+        "uid": "testdata"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "100,25"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "MIT-BIH 208: beats / abnormal",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 8
+      },
+      "datasource": {
+        "type": "testdata",
+        "uid": "testdata"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "3040,1365"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Sepsis setA: rows / positive",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 8
+      },
+      "datasource": {
+        "type": "testdata",
+        "uid": "testdata"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "csv_metric_values",
+          "stringInput": "7556,194"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "text",
+      "title": "Grafana status",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 8
+      },
+      "options": {
+        "content": "Grafana: BLOCKED-TOOL. No live Grafana reachable. This dashboard is a static export built from the real metric series above. No live data source is required.",
+        "mode": "markdown"
+      }
+    }
+  ]
+}
