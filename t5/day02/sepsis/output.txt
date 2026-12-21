@@ -1,0 +1,15 @@
+Dataset: PhysioNet Challenge 2019 (Sepsis Early Prediction), training_setA
+Source: https://physionet.org/content/challenge-2019/1.0.0/
+Patients fetched: 200 of 200
+Hourly rows: 7556
+Sepsis-positive rows: 194 Prevalence: 2.57 pct
+HR: non-sepsis mean 87.43, sepsis mean 94.47
+Resp: non-sepsis mean 19.11, sepsis mean 19.98
+SBP: non-sepsis mean 120.84, sepsis mean 122.79
+MAP: non-sepsis mean 79.54, sepsis mean 80.55
+Baseline (predict no sepsis for all): accuracy = 0.9743
+Alert rule: HR >= 90 bpm  OR  Resp >= 22 breaths/min (vitals trend screen)
+Thresholds: HR 90, Resp 22
+Detection result: TP 111 FP 3604 FN 83 TN 3758
+Precision 0.03 Recall 0.572 F1 0.057
+Result: PASS
